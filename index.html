@@ -10,11 +10,12 @@
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
 <style>
-  :root { --bg: #fcfcfc; --ink: #1c1c1c; --soft: #767676; --rule: #dcdcdc; }
+  :root { --bg: #fbfaf7; --ink: #1c1b19; --soft: #7b7872; --rule: #dddad3; --accent: #c2410c; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #111213; --ink: #d8d8d4; --soft: #85857f; --rule: #2e2f31; }
+    :root { --bg: #121211; --ink: #dbd9d3; --soft: #86837c; --rule: #2f2e2b; --accent: #f08a4b; }
   }
   html { -webkit-text-size-adjust: 100%; }
+  ::selection { background: var(--accent); color: var(--bg); }
   body {
     margin: 0;
     padding: 3rem 1.25rem 4rem;
@@ -25,21 +26,31 @@
     line-height: 1.7;
   }
   main, footer { max-width: 68ch; margin: 0 auto; }
-  h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 3rem; }
-  section { padding: 2.25rem 0 2.5rem; border-top: 1px solid var(--rule); scroll-margin-top: 0.5rem; }
-  h2 { font-size: 1.0625rem; line-height: 1.5; margin: 0 0 0.9rem; }
+  h1 { font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 1.75rem; }
+  /* A ruler under the title: a tick per character, a taller one every ten. */
+  .ruler {
+    height: 14px; margin-bottom: 1rem; border-top: 1px solid var(--ink);
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10ch) 0 0 / 100% 12px no-repeat,
+      repeating-linear-gradient(90deg, var(--soft) 0 1px, transparent 1px 1ch) 0 0 / 100% 5px no-repeat;
+  }
+  section { padding: 2.5rem 0 2.75rem; border-top: 1px solid var(--rule); scroll-margin-top: 0.5rem; }
+  .ruler + section { border-top: 0; }
+  h2 { font-size: 1.125rem; line-height: 1.45; margin: 0 0 0.9rem; }
   h2 a { color: inherit; text-decoration: none; }
-  h2 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .n { color: var(--soft); font-weight: normal; }
+  h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
+  .n { display: block; color: var(--accent); font-weight: normal; font-size: 0.875rem; margin-bottom: 0.35rem; }
   p { margin: 0; }
-  :target h2 .n { color: var(--ink); font-weight: bold; }
+  :target .n { font-weight: bold; }
+  .end { color: var(--accent); margin: 0 0 2.5rem; line-height: 1; }
   footer { padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--soft); }
   footer a { color: inherit; font-size: 0.8125rem; text-underline-offset: 0.2em; }
-  footer a:hover { color: var(--ink); }
+  footer a:hover { color: var(--accent); }
   @media (min-width: 52rem) {
     body { padding-top: 6rem; }
+    h1 { font-size: 2.75rem; }
     h2 { position: relative; }
-    .n { position: absolute; right: 100%; margin-right: 1.5ch; }
+    .n { position: absolute; right: 100%; top: -0.1em; margin: 0 2.5ch 0 0; font-size: 1.75rem; line-height: 1; letter-spacing: -0.04em; }
   }
   @media print { body { padding: 0; font-size: 9.5pt; } section { break-inside: avoid; } footer { display: none; } }
 </style>
@@ -47,41 +58,44 @@
 <body>
 <main>
   <h1>The Vibe Engineering Manifesto</h1>
+  <div class="ruler" aria-hidden="true"></div>
 
   <section id="1">
-    <h2><a href="#1"><span class="n">1.</span> Human understanding is the new bottleneck, not writing the code.</a></h2>
+    <h2><a href="#1"><span class="n">01</span> Human understanding is the new bottleneck, not writing the code.</a></h2>
     <p>The difference between a vibe coder and a vibe engineer is that the vibe engineer knows they must understand what their software does. Programming frameworks and primitives designed for a world where humans wrote the code are optimizing for the thing humans no longer do on a daily base. Their replacements must let an engineer understand what an application does without having to read the code. Developer ergonomics is now about how easy a framework makes it for a human to view, understand, and trust what the application actually does. The view must be complete. If code can do something meaningful that is not viewable, trust is broken.</p>
   </section>
 
   <section id="2">
-    <h2><a href="#2"><span class="n">2.</span> Code is no longer where an engineer works.</a></h2>
+    <h2><a href="#2"><span class="n">02</span> Code is no longer where an engineer works.</a></h2>
     <p>The domain model is the correct trade-off between specificity and generality. The engineer works in the domain model because behaviors are what matter most and every behavior needs a subject: the domain entity. Domain driven development is an existing approach that is high enough in abstraction that is closer to English but low enough that it has the specificity of code. Go any higher in abstraction, such as English prose, and you give up control of the application's data architecture (you are “vibe coding”). Go any lower and you are back in the plumbing. Because an agent is not deterministic it can not be trusted by default, so that trust must be built into the primitives that define how behaviors map onto the domain model. There is still a reason to read the code: for debugging, not review.</p>
   </section>
 
   <section id="3">
-    <h2><a href="#3"><span class="n">3.</span> Executable specifications are the new tests.</a></h2>
+    <h2><a href="#3"><span class="n">03</span> Executable specifications are the new tests.</a></h2>
     <p>Specifications capture the behavioral contracts and work as living documentation, but they must be executable against the actual implementation so they can verify it. Specifications about domain entities are the right level of abstraction, because you can understand exactly what they do when they run. Go any higher, to prose alone, and they can be misunderstood (you are “vibe coding”). Go any lower and you are reading code.</p>
   </section>
 
   <section id="4">
-    <h2><a href="#4"><span class="n">4.</span> Anybody who tries to help you understand your software from something that is not derived from code is doing it wrong.</a></h2>
+    <h2><a href="#4"><span class="n">04</span> Anybody who tries to help you understand your software from something that is not derived from code is doing it wrong.</a></h2>
     <p>Code is still the source of truth. Any visualization or representation that helps an engineer understand the application must be derived from the code, never maintained as a separate document that can drift from the implementation.</p>
   </section>
 
   <section id="5">
-    <h2><a href="#5"><span class="n">5.</span> A vibe engineer has two jobs and both demand judgment: domain modeling, which is the new coding, and specifying behaviors, which is the new testing.</a></h2>
+    <h2><a href="#5"><span class="n">05</span> A vibe engineer has two jobs and both demand judgment: domain modeling, which is the new coding, and specifying behaviors, which is the new testing.</a></h2>
     <p>The first oversees how the business maps to entities. The second oversees how business rules map to behaviors and semantics across them. Both demand judgment: choosing the entities and behaviors that make the best application today while preserving the options for features still to come. A vibe engineer works at the level of a product manager with the rigor of an engineer.</p>
   </section>
 
   <section id="6">
-    <h2><a href="#6"><span class="n">6.</span> Technical debt was a loan taken out to ship sooner.</a></h2>
+    <h2><a href="#6"><span class="n">06</span> Technical debt was a loan taken out to ship sooner.</a></h2>
     <p>The cost of doing the correct thing the first time is now zero. Well-defined APIs, backwards compatibility, declared errors, etc, belong in the first version, not a future one. New frameworks should require the right thing, not merely permit it. Agents don't tire of constraints, so let the constraints do the work.</p>
   </section>
 
   <section id="7">
-    <h2><a href="#7"><span class="n">7.</span> A vibe engineer can still get in flow, and have fun building.</a></h2>
+    <h2><a href="#7"><span class="n">07</span> A vibe engineer can still get in flow, and have fun building.</a></h2>
     <p>Vibing also means applying your experience and expertise to the domain you’re architecting. Artfully answering “is this architecture my vibe?” is why skilled engineers will continue to have jobs.</p>
   </section>
+
+  <p class="end" aria-hidden="true">&#8718;</p>
 </main>
 <footer><a href="https://github.com/reboot-dev/vibe-engineer-manifesto">Source on GitHub</a></footer>
 </body>
