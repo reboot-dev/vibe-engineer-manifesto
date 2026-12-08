@@ -1,4 +1,4 @@
-# The Vibe Engineering Manifesto
+# The Vibe Engineer Manifesto
 
 What a vibe engineer believes about building software with a coding agent.
 
