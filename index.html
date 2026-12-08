@@ -198,22 +198,6 @@
   .scenario li b { color: var(--accent); font-weight: 700; }
   .scenario li i { font-style: normal; color: var(--pass); margin-right: 0.6em; }
 
-  /* levels */
-  .levels { margin: 1.8em 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
-  .levels div {
-    display: grid; grid-template-columns: 1fr; gap: 2px;
-    padding: 14px 18px; border-top: 1px solid var(--rule);
-    font-size: 0.92em; line-height: 1.4; color: var(--ink-soft);
-  }
-  .levels div:first-child { border-top: 0; }
-  .levels b { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-  .levels .here { background: var(--accent); color: var(--accent-ink); }
-  .levels .here b { color: var(--accent-ink); }
-  .levels .here b::after { content: "  ← a vibe engineer works here"; letter-spacing: 0.06em; opacity: 0.8; text-transform: none; }
-  @media (min-width: 620px) { .levels div { grid-template-columns: 11em 1fr; gap: 16px; align-items: baseline; }
-    .levels .here b::after { content: ""; }
-    .levels .here span::after { content: " ← a vibe engineer works here"; font-family: var(--mono); font-size: 12px; white-space: nowrap; opacity: 0.85; } }
-
   /* closing */
   .challenge {
     border-top: 1px solid var(--rule);
@@ -303,13 +287,6 @@
       <div class="prose">
         <p>Code is still what runs, and a vibe engineer treats it the way most engineers treat assembly language and reads it when something has gone wrong. Day to day they work in the domain model, meaning the things the business deals with (a hotel, a reservation, a sales lead), what each one stores, what it can do and how they relate. Every behavior happens to something, so a refund happens to an order and a booking happens at a hotel, and the domain object is where a person looks to find it.</p>
         <p>Eric Evans described this level of design in <cite>Domain-Driven Design</cite> (2003). It's close enough to English that a product manager can follow it and specific enough to decide how the app stores its data. Above it, in English prose, the engineer describes what they want and the coding agent decides how the data is arranged, which is vibe coding. Below it the engineer is back in the code, choosing where each field is stored and how each call retries after a failure.</p>
-      </div>
-      <div class="levels" role="img" aria-label="Three levels of design: English prose above, the domain model in the middle where a vibe engineer works, and code below.">
-        <div><b>English prose</b><span>Vibe coding. The coding agent decides how the data is arranged.</span></div>
-        <div class="here"><b>Domain model</b><span>Vibe engineering.</span></div>
-        <div><b>Code</b><span>Where each field is stored, how each call retries.</span></div>
-      </div>
-      <div class="prose">
         <p>The same prompt can produce two different designs from a coding agent on two runs, so a vibe engineer doesn't trust its output by default. They want that trust built into the primitives the coding agent uses to attach behavior to domain objects. When a primitive rules out a bug class by construction, such as a partial write where some changes are saved and the rest are lost, nobody has to read the coding agent's code to check for it.</p>
       </div>
     </div>
