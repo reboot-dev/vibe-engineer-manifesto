@@ -4,407 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Vibe Engineer Manifesto</title>
-<meta name="description" content="Eight things a vibe engineer believes about building software with a coding agent.">
+<meta name="description" content="These are the things a vibe engineer believes.">
 <meta property="og:title" content="The Vibe Engineer Manifesto">
-<meta property="og:description" content="Eight things a vibe engineer believes about building software with a coding agent.">
+<meta property="og:description" content="These are the things a vibe engineer believes.">
 <meta property="og:type" content="article">
-<meta name="twitter:card" content="summary">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d0f'/%3E%3Cpath d='M3 16c2-8 4-8 6 0s4 8 6 0h3v-6h4v12h4v-6h3' fill='none' stroke='%23ff5a36' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <style>
-  :root {
-    --bg: #0d0d0f;
-    --bg-raised: #16161a;
-    --ink: #ece9e2;
-    --ink-soft: #a9a59c;
-    --ink-faint: #5d5a55;
-    --rule: #2a2a2f;
-    --accent: #ff5a36;
-    --accent-ink: #0d0d0f;
-    --pass: #9be28a;
-    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
-    --body: "Newsreader", "Iowan Old Style", Georgia, serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  :root { --bg: #fdfdfb; --ink: #1b1b1b; --soft: #6b6b6b; --rule: #d9d9d4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --ink: #e4e4e0; --soft: #9a9a95; --rule: #383836; }
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f1f1ed;
-      --bg-raised: #ffffff;
-      --ink: #141416;
-      --ink-soft: #55534f;
-      --ink-faint: #a09d97;
-      --rule: #d6d5cf;
-      --accent: #e23a12;
-      --accent-ink: #ffffff;
-      --pass: #1f7a3a;
-    }
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
+    padding: 4rem 1.25rem 6rem;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--body);
-    font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem);
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.6;
   }
-  ::selection { background: var(--accent); color: var(--accent-ink); }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-  /* ---------- top bar ---------- */
-  .bar {
-    position: fixed; inset: 0 0 auto 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 52px; padding: 0 clamp(16px, 4vw, 48px);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  main { max-width: 36rem; margin: 0 auto; }
+  h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
+  .intro { margin: 0; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
+  section { scroll-margin-top: 1.5rem; }
+  h2 { position: relative; font-size: 1.4rem; line-height: 1.25; margin: 3rem 0 0.75rem; }
+  p { margin: 0 0 1.1em; }
+  @media (min-width: 48rem) {
+    body { padding-top: 7rem; }
+    h1 { font-size: 3.25rem; }
+    h2 .n { position: absolute; right: 100%; margin-right: 0.6rem; color: var(--soft); font-weight: normal; }
   }
-  .bar .mark { text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
-  .bar .mark b { color: var(--accent); font-weight: 500; font-family: var(--serif); font-style: italic; text-transform: none; font-size: 16px; letter-spacing: 0; }
-  .bar nav { display: flex; gap: 2px; }
-  .bar nav a {
-    display: grid; place-items: center; width: 30px; height: 30px;
-    text-decoration: none; color: var(--ink-faint); border-radius: 50%;
-    transition: color .2s, background .2s;
-  }
-  .bar nav a:hover { color: var(--ink); }
-  .bar nav a.on { color: var(--accent-ink); background: var(--accent); }
-  .progress {
-    position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
-    background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
-  }
-  @media (max-width: 560px) { .bar nav a { width: 24px; height: 24px; font-size: 11px; } }
-  @media (max-width: 400px) { .bar .mark span { display: none; } }
-
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 84px clamp(16px, 6vw, 96px) 56px;
-    overflow: hidden;
-  }
-  .kicker {
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--ink-soft); margin: 0 0 clamp(16px, 3vw, 32px);
-  }
-  .kicker::before { content: ""; display: inline-block; width: 36px; height: 1px; background: var(--accent); vertical-align: middle; margin-right: 14px; }
-  h1 { margin: 0; font-weight: 400; line-height: 0.86; }
-  h1 .vibe {
-    display: block;
-    font-family: var(--serif); font-style: italic; font-weight: 300;
-    font-variation-settings: "opsz" 144;
-    font-size: clamp(5.5rem, min(24vw, 29svh), 19rem);
-    letter-spacing: -0.045em;
-    color: var(--accent);
-    margin-left: -0.04em;
-  }
-  h1 .engineer {
-    display: block;
-    font-family: var(--mono); font-weight: 700;
-    font-size: clamp(2.5rem, min(11.6vw, 14svh), 10rem);
-    letter-spacing: -0.06em; text-transform: uppercase;
-    margin-top: 0.08em;
-  }
-  h1 .manifesto {
-    display: block;
-    font-family: var(--mono); font-weight: 400;
-    font-size: clamp(0.8rem, 1.5vw, 1.1rem);
-    letter-spacing: 0.62em; text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-top: 1.6em; line-height: 1;
-  }
-  .wave { display: block; width: 100%; height: clamp(64px, min(12vw, 11svh), 140px); margin: clamp(24px, 4svh, 56px) 0 0; overflow: visible; }
-  .wave path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .wave line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .wave-labels {
-    display: flex; justify-content: space-between;
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
-    margin-top: 10px;
-  }
-  .lede {
-    font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 300; line-height: 1.25;
-    max-width: 22ch; margin: clamp(24px, 4svh, 56px) 0 0;
-  }
-  .lede em { color: var(--accent); }
-
-  /* ---------- beliefs ---------- */
-  main { padding: 0 clamp(16px, 6vw, 96px); }
-  .belief {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: clamp(56px, 9vw, 128px) 0;
-    border-top: 1px solid var(--rule);
-    scroll-margin-top: 52px;
-  }
-  .num {
-    font-family: var(--mono); font-weight: 400;
-    font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.06em;
-    color: transparent; -webkit-text-stroke: 1px var(--accent);
-    text-decoration: none; display: inline-block;
-    transition: color .25s;
-  }
-  .num:hover { color: var(--accent); }
-  .num small {
-    display: block; margin-top: 14px;
-    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--ink-faint); -webkit-text-stroke: 0;
-  }
-  h2 {
-    font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 144;
-    font-size: clamp(2rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -0.025em;
-    margin: 0 0 clamp(24px, 3vw, 40px); max-width: 18ch; text-wrap: balance;
-  }
-  h2 em { font-weight: 300; color: var(--accent); }
-  .belief > div:last-child { max-width: 36em; }
-  .prose p { margin: 0 0 1.15em; text-wrap: pretty; hanging-punctuation: first; }
-  .prose p:last-child { margin-bottom: 0; }
-  .prose > p:first-of-type { font-size: 1.14em; line-height: 1.5; color: var(--ink); }
-  .prose p { color: color-mix(in srgb, var(--ink) 86%, var(--ink-soft)); }
-  .prose cite { font-style: italic; }
-
-  @media (min-width: 900px) {
-    .belief { grid-template-columns: minmax(180px, 0.9fr) minmax(0, 3fr); gap: clamp(32px, 5vw, 80px); }
-    .num-wrap { position: sticky; top: 92px; align-self: start; }
-  }
-
-  /* scenario card */
-  .scenario {
-    margin: 1.6em 0;
-    background: var(--bg-raised); border: 1px solid var(--rule); border-radius: 10px;
-    font-family: var(--mono); font-size: clamp(0.8rem, 1.5vw, 0.95rem); line-height: 1.7;
-    overflow: hidden;
-  }
-  .scenario header {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 10px 18px; border-bottom: 1px solid var(--rule);
-    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft);
-  }
-  .scenario .pass { color: var(--pass); white-space: nowrap; }
-  .scenario ol { list-style: none; margin: 0; padding: 16px 18px 18px; }
-  .scenario li { display: grid; grid-template-columns: 5.2em 1fr; gap: 4px; padding: 3px 0; }
-  .scenario li b { color: var(--accent); font-weight: 700; }
-  .scenario li i { font-style: normal; color: var(--pass); margin-right: 0.6em; }
-
-  footer {
-    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
-    padding: 28px clamp(16px, 6vw, 96px) 40px; border-top: 1px solid var(--rule);
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
-  }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--accent); }
-
-  /* reveal */
-  @media (prefers-reduced-motion: no-preference) {
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-    .js .reveal.seen { opacity: 1; transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  @media print {
-    .bar, .wave, .wave-labels { display: none; }
-    .hero { min-height: 0; padding-top: 24px; }
-    .belief { break-inside: avoid-page; padding: 32px 0; }
-  }
+  @media print { body { padding: 0; font-size: 11pt; } h2 { break-after: avoid; } }
 </style>
 </head>
 <body>
-
-<div class="bar">
-  <a class="mark" href="#top"><b>vibe</b> <span>engineer / manifesto</span></a>
-  <nav aria-label="Beliefs">
-    <a href="#1">1</a><a href="#2">2</a><a href="#3">3</a><a href="#4">4</a><a href="#5">5</a><a href="#6">6</a><a href="#7">7</a><a href="#8">8</a>
-  </nav>
-  <div class="progress" aria-hidden="true"></div>
-</div>
-
-<header class="hero" id="top">
-  <p class="kicker">Eight beliefs</p>
-  <h1>
-    <span class="vibe">Vibe</span>
-    <span class="engineer">Engineer</span>
-    <span class="manifesto">Manifesto</span>
-  </h1>
-  <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="0" y1="60" x2="1200" y2="60"/>
-    <path id="wave"/>
-  </svg>
-  <div class="wave-labels" aria-hidden="true"><span>the vibe</span><span>the rigor</span></div>
-  <p class="lede">These are the things a vibe engineer <em>believes</em>.</p>
-</header>
-
 <main>
+  <h1>The Vibe Engineer Manifesto</h1>
+  <p class="intro">These are the things a vibe engineer believes.</p>
 
-  <section class="belief reveal" id="1">
-    <div class="num-wrap"><a class="num" href="#1" aria-label="Belief 1">01<small>Understanding</small></a></div>
-    <div>
-      <h2>Human understanding is the new <em>bottleneck</em></h2>
-      <div class="prose">
-        <p>Programming languages, frameworks and libraries were designed to help people write code, and a coding agent now writes it. Developer ergonomics used to mean fewer keystrokes and shorter feedback loops. For a vibe engineer, ergonomics means how quickly a person can see what the app does and decide to trust it without reading the code, and that's what they want from the frameworks they build on. The view has to be complete, because if the code can do something meaningful that the view doesn't show, such as a background task that changes an account balance, the engineer who approved the app was trusting code they never saw.</p>
-      </div>
-    </div>
+  <section id="1">
+    <h2><span class="n">1.</span> Human understanding is the new bottleneck</h2>
+    <p>Programming languages, frameworks and libraries were designed to help people write code, and a coding agent now writes it. Developer ergonomics used to mean fewer keystrokes and shorter feedback loops. For a vibe engineer, ergonomics means how quickly a person can see what the app does and decide to trust it without reading the code, and that's what they want from the frameworks they build on. The view has to be complete, because if the code can do something meaningful that the view doesn't show, such as a background task that changes an account balance, the engineer who approved the app was trusting code they never saw.</p>
   </section>
 
-  <section class="belief reveal" id="2">
-    <div class="num-wrap"><a class="num" href="#2" aria-label="Belief 2">02<small>The job</small></a></div>
-    <div>
-      <h2>The job is modeling the business and writing down <em>its rules</em></h2>
-      <div class="prose">
-        <p>A vibe engineer spends the day on domain modeling and on writing features. Domain modeling decides how the business maps onto domain objects, and it takes the place writing code used to have. Writing features decides how the business rules map onto behaviors across those objects, and it takes the place of writing tests. Both take judgment, because the right domain objects make the best app today and leave room for features nobody has asked for yet. A vibe engineer works at the level of a product manager with the rigor of an engineer.</p>
-      </div>
-    </div>
+  <section id="2">
+    <h2><span class="n">2.</span> The job is modeling the business and writing down its rules</h2>
+    <p>A vibe engineer spends the day on domain modeling and on writing features. Domain modeling decides how the business maps onto domain objects, and it takes the place writing code used to have. Writing features decides how the business rules map onto behaviors across those objects, and it takes the place of writing tests. Both take judgment, because the right domain objects make the best app today and leave room for features nobody has asked for yet. A vibe engineer works at the level of a product manager with the rigor of an engineer.</p>
   </section>
 
-  <section class="belief reveal" id="3">
-    <div class="num-wrap"><a class="num" href="#3" aria-label="Belief 3">03<small>The domain model</small></a></div>
-    <div>
-      <h2>A vibe engineer works in the <em>domain model</em></h2>
-      <div class="prose">
-        <p>Code is still what runs, and a vibe engineer treats it the way most engineers treat assembly language and reads it when something has gone wrong. Day to day they work in the domain model, meaning the things the business deals with (a hotel, a reservation, a sales lead), what each one stores, what it can do and how they relate. Every behavior happens to something, so a refund happens to an order and a booking happens at a hotel, and the domain object is where a person looks to find it.</p>
-        <p>Eric Evans described this level of design in <cite>Domain-Driven Design</cite> (2003). It's close enough to English that a product manager can follow it and specific enough to decide how the app stores its data. Above it, in English prose, the engineer describes what they want and the coding agent decides how the data is arranged, which is vibe coding. Below it the engineer is back in the code, choosing where each field is stored and how each call retries after a failure.</p>
-        <p>The same prompt can produce two different designs from a coding agent on two runs, so a vibe engineer doesn't trust its output by default. They want that trust built into the primitives the coding agent uses to attach behavior to domain objects. When a primitive rules out a bug class by construction, such as a partial write where some changes are saved and the rest are lost, nobody has to read the coding agent's code to check for it.</p>
-      </div>
-    </div>
+  <section id="3">
+    <h2><span class="n">3.</span> A vibe engineer works in the domain model</h2>
+    <p>Code is still what runs, and a vibe engineer treats it the way most engineers treat assembly language and reads it when something has gone wrong. Day to day they work in the domain model, meaning the things the business deals with (a hotel, a reservation, a sales lead), what each one stores, what it can do and how they relate. Every behavior happens to something, so a refund happens to an order and a booking happens at a hotel, and the domain object is where a person looks to find it.</p>
+    <p>Eric Evans described this level of design in <em>Domain-Driven Design</em> (2003). It's close enough to English that a product manager can follow it and specific enough to decide how the app stores its data. Above it, in English prose, the engineer describes what they want and the coding agent decides how the data is arranged, which is vibe coding. Below it the engineer is back in the code, choosing where each field is stored and how each call retries after a failure.</p>
+    <p>The same prompt can produce two different designs from a coding agent on two runs, so a vibe engineer doesn't trust its output by default. They want that trust built into the primitives the coding agent uses to attach behavior to domain objects. When a primitive rules out a bug class by construction, such as a partial write where some changes are saved and the rest are lost, nobody has to read the coding agent's code to check for it.</p>
   </section>
 
-  <section class="belief reveal" id="4">
-    <div class="num-wrap"><a class="num" href="#4" aria-label="Belief 4">04<small>Scenarios</small></a></div>
-    <div>
-      <h2>Scenarios are tests a person <em>can read</em></h2>
-      <div class="prose">
-        <p>A vibe engineer writes the app's behavior as features. Each feature describes one capability in plain language, and its scenarios are concrete examples in Given, When and Then steps that run as tests against the code the coding agent wrote.</p>
-      </div>
-      <figure class="scenario" aria-label="Example scenario">
-        <header><span>Scenario</span><span class="pass">✓ 3 steps passed</span></header>
-        <ol>
-          <li><b>Given</b><span>every deluxe room is booked for March 3</span></li>
-          <li><b>When</b><span>a guest asks for a deluxe room that night</span></li>
-          <li><b>Then</b><span>the booking is refused</span></li>
-        </ol>
-      </figure>
-      <div class="prose">
-        <p>A domain expert who has never written Python can say whether that scenario is right, and because it also runs as a test, the description of the behavior and the check on the code can't drift apart.</p>
-        <p>Scenarios written about domain objects sit at the same level as the domain model, for the same reasons. A behavior described only in prose can be misread by a teammate or by the coding agent, and a unit test is code the engineer would have to read.</p>
-      </div>
-    </div>
+  <section id="4">
+    <h2><span class="n">4.</span> Scenarios are tests a person can read</h2>
+    <p>A vibe engineer writes the app's behavior as features. Each feature describes one capability in plain language, and its scenarios are concrete examples in Given, When and Then steps that run as tests against the code the coding agent wrote. "Given every deluxe room is booked for March 3, when a guest asks for a deluxe room that night, then the booking is refused." A domain expert who has never written Python can say whether that scenario is right, and because it also runs as a test, the description of the behavior and the check on the code can't drift apart.</p>
+    <p>Scenarios written about domain objects sit at the same level as the domain model, for the same reasons. A behavior described only in prose can be misread by a teammate or by the coding agent, and a unit test is code the engineer would have to read.</p>
   </section>
 
-  <section class="belief reveal" id="5">
-    <div class="num-wrap"><a class="num" href="#5" aria-label="Belief 5">05<small>Source of truth</small></a></div>
-    <div>
-      <h2>The code is still the <em>source of truth</em></h2>
-      <div class="prose">
-        <p>The code is what runs, so it's the only complete account of what the app does, and a vibe engineer trusts the views generated from it. A design document drifts as soon as the code changes, and a coding agent's summary of its work describes what it thinks it did. When the domain model is generated from the code, any domain object or method the coding agent adds shows up where the engineer will see it.</p>
-      </div>
-    </div>
+  <section id="5">
+    <h2><span class="n">5.</span> The code is still the source of truth</h2>
+    <p>The code is what runs, so it's the only complete account of what the app does, and a vibe engineer trusts the views generated from it. A design document drifts as soon as the code changes, and a coding agent's summary of its work describes what it thinks it did. When the domain model is generated from the code, any domain object or method the coding agent adds shows up where the engineer will see it.</p>
   </section>
 
-  <section class="belief reveal" id="6">
-    <div class="num-wrap"><a class="num" href="#6" aria-label="Belief 6">06<small>Approval</small></a></div>
-    <div>
-      <h2>A person <em>approves</em> what the coding agent builds on</h2>
-      <div class="prose">
-        <p>Even when the coding agent drafted them, as it often should, a vibe engineer understands and approves the domain model and the features before anything is built on them. That approval is where a person decides what the app is for. To review a change, they read what it did to the domain model and which scenarios passed and failed, and they open the code when they're debugging a failure.</p>
-      </div>
-    </div>
+  <section id="6">
+    <h2><span class="n">6.</span> A person approves what the coding agent builds on</h2>
+    <p>Even when the coding agent drafted them, as it often should, a vibe engineer understands and approves the domain model and the features before anything is built on them. That approval is where a person decides what the app is for. To review a change, they read what it did to the domain model and which scenarios passed and failed, and they open the code when they're debugging a failure.</p>
   </section>
 
-  <section class="belief reveal" id="7">
-    <div class="num-wrap"><a class="num" href="#7" aria-label="Belief 7">07<small>No debt</small></a></div>
-    <div>
-      <h2>Build it right the <em>first time</em></h2>
-      <div class="prose">
-        <p>Ward Cunningham described technical debt in 1992 as a loan, in which a team ships sooner by taking a shortcut and repays it with interest every time a later change has to work around it. Engineers borrowed because they were tired or the deadline was close, so well-defined APIs, backwards compatibility and declared errors slipped to a later version. A coding agent doesn't tire of constraints, so a vibe engineer expects those things in the first version. They choose frameworks that require them, since a framework that only permits them leaves the choice to the coding agent on every run.</p>
-      </div>
-    </div>
+  <section id="7">
+    <h2><span class="n">7.</span> Build it right the first time</h2>
+    <p>Ward Cunningham described technical debt in 1992 as a loan, in which a team ships sooner by taking a shortcut and repays it with interest every time a later change has to work around it. Engineers borrowed because they were tired or the deadline was close, so well-defined APIs, backwards compatibility and declared errors slipped to a later version. A coding agent doesn't tire of constraints, so a vibe engineer expects those things in the first version. They choose frameworks that require them, since a framework that only permits them leaves the choice to the coding agent on every run.</p>
   </section>
 
-  <section class="belief reveal" id="8">
-    <div class="num-wrap"><a class="num" href="#8" aria-label="Belief 8">08<small>Fun</small></a></div>
-    <div>
-      <h2>Building should still be <em>fun</em></h2>
-      <div class="prose">
-        <p>Vibe engineering keeps the flow that made vibe coding fun, hours spent deciding what the app should do and watching its scenarios pass. "Vibe" also names the read an experienced engineer gets from looking at a design. Show a senior engineer a domain model and they'll often say within a minute that something feels wrong, a sense that comes from years of watching systems fail in production. A vibe engineer applies that experience to the domain they're designing, so the work asks more of them than vibe coding does.</p>
-      </div>
-    </div>
+  <section id="8">
+    <h2><span class="n">8.</span> Building should still be fun</h2>
+    <p>Vibe engineering keeps the flow that made vibe coding fun, hours spent deciding what the app should do and watching its scenarios pass. "Vibe" also names the read an experienced engineer gets from looking at a design. Show a senior engineer a domain model and they'll often say within a minute that something feels wrong, a sense that comes from years of watching systems fail in production. A vibe engineer applies that experience to the domain they're designing, so the work asks more of them than vibe coding does.</p>
   </section>
-
 </main>
-
-<footer>
-  <span>The Vibe Engineer Manifesto</span>
-  <a href="#top">Back to top ↑</a>
-</footer>
-
-<script>
-(function () {
-  var root = document.documentElement;
-  root.classList.add('js');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Hero wave: a loose sine on the left that settles into clean steps on the right.
-  var path = document.getElementById('wave');
-  var W = 1200, MID = 60, AMP = 44, STEP = 30;
-  function signal(x, t) {
-    return Math.sin(x / 46 + t) * 0.62 + Math.sin(x / 19 - t * 1.7) * 0.24 + Math.sin(x / 97 + t * 0.6) * 0.3;
-  }
-  function draw(t) {
-    var d = '', x, y, split = W * 0.5;
-    for (x = 0; x <= split; x += 4) {
-      y = MID - signal(x, t) * AMP;
-      d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1);
-    }
-    for (x = split; x < W; x += STEP) {
-      var v = Math.round(signal(x + STEP / 2, t) * 3) / 3;
-      y = (MID - v * AMP).toFixed(1);
-      d += 'L' + x + ' ' + y + 'L' + Math.min(x + STEP, W) + ' ' + y;
-    }
-    path.setAttribute('d', d);
-  }
-  draw(0);
-  if (!reduce) {
-    var visible = true;
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(path);
-    (function tick(ms) { if (visible) draw(ms / 1400); requestAnimationFrame(tick); })(0);
-  }
-
-  // Reading progress.
-  var bar = document.querySelector('.progress');
-  function progress() {
-    var max = root.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
-  }
-  addEventListener('scroll', progress, { passive: true });
-  addEventListener('resize', progress);
-  progress();
-
-  // Reveal on scroll, and highlight the current belief in the nav.
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el); });
-
-  var links = {};
-  document.querySelectorAll('.bar nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  var current = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      for (var k in links) links[k].classList.toggle('on', k === e.target.id);
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.belief, .hero').forEach(function (el) { current.observe(el); });
-})();
-</script>
 </body>
 </html>
