@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Vibe Engineer Manifesto</title>
-<meta name="description" content="These are the things a vibe engineer believes.">
-<meta property="og:title" content="The Vibe Engineer Manifesto">
-<meta property="og:description" content="These are the things a vibe engineer believes.">
+<title>The Vibe Engineering Manifesto</title>
+<meta name="description" content="Human understanding is the new bottleneck, not writing the code.">
+<meta property="og:title" content="The Vibe Engineering Manifesto">
+<meta property="og:description" content="Human understanding is the new bottleneck, not writing the code.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
 <style>
@@ -25,66 +25,45 @@
     line-height: 1.6;
   }
   main { max-width: 36rem; margin: 0 auto; }
-  h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
-  .intro { margin: 0; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
-  section { scroll-margin-top: 1.5rem; }
-  h2 { position: relative; font-size: 1.4rem; line-height: 1.25; margin: 3rem 0 0.75rem; }
-  p { margin: 0 0 1.1em; }
+  h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
+  h2 { font-size: 1.4rem; line-height: 1.25; margin: 3.5rem 0 1rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+  ol { margin: 0; padding-left: 1.5em; }
+  ol ::marker { color: var(--soft); }
+  .beliefs { margin-top: 2.5rem; }
+  .beliefs li { margin-bottom: 1.5em; padding-left: 0.2em; scroll-margin-top: 1.5rem; }
+  .short li { margin-bottom: 0.5em; padding-left: 0.2em; }
   @media (min-width: 48rem) {
     body { padding-top: 7rem; }
     h1 { font-size: 3.25rem; }
-    h2 .n { position: absolute; right: 100%; margin-right: 0.6rem; color: var(--soft); font-weight: normal; }
+    ol { padding-left: 0; }
   }
-  @media print { body { padding: 0; font-size: 11pt; } h2 { break-after: avoid; } }
+  @media print { body { padding: 0; font-size: 11pt; } h2 { break-after: avoid; } li { break-inside: avoid; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>The Vibe Engineer Manifesto</h1>
-  <p class="intro">These are the things a vibe engineer believes.</p>
+  <h1>The Vibe Engineering Manifesto</h1>
 
-  <section id="1">
-    <h2><span class="n">1.</span> Human understanding is the new bottleneck</h2>
-    <p>Programming languages, frameworks and libraries were designed to help people write code, and a coding agent now writes it. Developer ergonomics used to mean fewer keystrokes and shorter feedback loops. For a vibe engineer, ergonomics means how quickly a person can see what the app does and decide to trust it without reading the code, and that's what they want from the frameworks they build on. The view has to be complete, because if the code can do something meaningful that the view doesn't show, such as a background task that changes an account balance, the engineer who approved the app was trusting code they never saw.</p>
-  </section>
+  <ol class="beliefs">
+    <li id="1"><strong>Human understanding is the new bottleneck, not writing the code.</strong> The difference between a vibe coder and a vibe engineer is that the vibe engineer knows they must understand what their software does. Programming frameworks and primitives designed for a world where humans wrote the code are optimizing for the thing humans no longer do on a daily base. Their replacements must let an engineer understand what an application does without having to read the code. Developer ergonomics is now about how easy a framework makes it for a human to view, understand, and trust what the application actually does. The view must be complete. If code can do something meaningful that is not viewable, trust is broken.</li>
+    <li id="2"><strong>Code is no longer where an engineer works.</strong> The domain model is the correct trade-off between specificity and generality. The engineer works in the domain model because behaviors are what matter most and every behavior needs a subject: the domain entity. Domain driven development is an existing approach that is high enough in abstraction that is closer to English but low enough that it has the specificity of code. Go any higher in abstraction, such as English prose, and you give up control of the application's data architecture (you are “vibe coding”). Go any lower and you are back in the plumbing. Because an agent is not deterministic it can not be trusted by default, so that trust must be built into the primitives that define how behaviors map onto the domain model. There is still a reason to read the code: for debugging, not review.</li>
+    <li id="3"><strong>Executable specifications are the new tests.</strong> Specifications capture the behavioral contracts and work as living documentation, but they must be executable against the actual implementation so they can verify it. Specifications about domain entities are the right level of abstraction, because you can understand exactly what they do when they run. Go any higher, to prose alone, and they can be misunderstood (you are “vibe coding”). Go any lower and you are reading code.</li>
+    <li id="4"><strong>Anybody who tries to help you understand your software from something that is not derived from code is doing it wrong.</strong> Code is still the source of truth. Any visualization or representation that helps an engineer understand the application must be derived from the code, never maintained as a separate document that can drift from the implementation.</li>
+    <li id="5"><strong>A vibe engineer has two jobs and both demand judgment: domain modeling, which is the new coding, and specifying behaviors, which is the new testing.</strong> The first oversees how the business maps to entities. The second oversees how business rules map to behaviors and semantics across them. Both demand judgment: choosing the entities and behaviors that make the best application today while preserving the options for features still to come. A vibe engineer works at the level of a product manager with the rigor of an engineer.</li>
+    <li id="6"><strong>Technical debt was a loan taken out to ship sooner.</strong> The cost of doing the correct thing the first time is now zero. Well-defined APIs, backwards compatibility, declared errors, etc, belong in the first version, not a future one. New frameworks should require the right thing, not merely permit it. Agents don't tire of constraints, so let the constraints do the work.</li>
+    <li id="7"><strong>A vibe engineer can still get in flow, and have fun building.</strong> Vibing also means applying your experience and expertise to the domain you’re architecting. Artfully answering “is this architecture my vibe?” is why skilled engineers will continue to have jobs.</li>
+  </ol>
 
-  <section id="2">
-    <h2><span class="n">2.</span> The job is modeling the business and writing down its rules</h2>
-    <p>A vibe engineer spends the day on domain modeling and on writing features. Domain modeling decides how the business maps onto domain objects, and it takes the place writing code used to have. Writing features decides how the business rules map onto behaviors across those objects, and it takes the place of writing tests. Both take judgment, because the right domain objects make the best app today and leave room for features nobody has asked for yet. A vibe engineer works at the level of a product manager with the rigor of an engineer.</p>
-  </section>
-
-  <section id="3">
-    <h2><span class="n">3.</span> A vibe engineer works in the domain model</h2>
-    <p>Code is still what runs, and a vibe engineer treats it the way most engineers treat assembly language and reads it when something has gone wrong. Day to day they work in the domain model, meaning the things the business deals with (a hotel, a reservation, a sales lead), what each one stores, what it can do and how they relate. Every behavior happens to something, so a refund happens to an order and a booking happens at a hotel, and the domain object is where a person looks to find it.</p>
-    <p>Eric Evans described this level of design in <em>Domain-Driven Design</em> (2003). It's close enough to English that a product manager can follow it and specific enough to decide how the app stores its data. Above it, in English prose, the engineer describes what they want and the coding agent decides how the data is arranged, which is vibe coding. Below it the engineer is back in the code, choosing where each field is stored and how each call retries after a failure.</p>
-    <p>The same prompt can produce two different designs from a coding agent on two runs, so a vibe engineer doesn't trust its output by default. They want that trust built into the primitives the coding agent uses to attach behavior to domain objects. When a primitive rules out a bug class by construction, such as a partial write where some changes are saved and the rest are lost, nobody has to read the coding agent's code to check for it.</p>
-  </section>
-
-  <section id="4">
-    <h2><span class="n">4.</span> Scenarios are tests a person can read</h2>
-    <p>A vibe engineer writes the app's behavior as features. Each feature describes one capability in plain language, and its scenarios are concrete examples in Given, When and Then steps that run as tests against the code the coding agent wrote. "Given every deluxe room is booked for March 3, when a guest asks for a deluxe room that night, then the booking is refused." A domain expert who has never written Python can say whether that scenario is right, and because it also runs as a test, the description of the behavior and the check on the code can't drift apart.</p>
-    <p>Scenarios written about domain objects sit at the same level as the domain model, for the same reasons. A behavior described only in prose can be misread by a teammate or by the coding agent, and a unit test is code the engineer would have to read.</p>
-  </section>
-
-  <section id="5">
-    <h2><span class="n">5.</span> The code is still the source of truth</h2>
-    <p>The code is what runs, so it's the only complete account of what the app does, and a vibe engineer trusts the views generated from it. A design document drifts as soon as the code changes, and a coding agent's summary of its work describes what it thinks it did. When the domain model is generated from the code, any domain object or method the coding agent adds shows up where the engineer will see it.</p>
-  </section>
-
-  <section id="6">
-    <h2><span class="n">6.</span> A person approves what the coding agent builds on</h2>
-    <p>Even when the coding agent drafted them, as it often should, a vibe engineer understands and approves the domain model and the features before anything is built on them. That approval is where a person decides what the app is for. To review a change, they read what it did to the domain model and which scenarios passed and failed, and they open the code when they're debugging a failure.</p>
-  </section>
-
-  <section id="7">
-    <h2><span class="n">7.</span> Build it right the first time</h2>
-    <p>Ward Cunningham described technical debt in 1992 as a loan, in which a team ships sooner by taking a shortcut and repays it with interest every time a later change has to work around it. Engineers borrowed because they were tired or the deadline was close, so well-defined APIs, backwards compatibility and declared errors slipped to a later version. A coding agent doesn't tire of constraints, so a vibe engineer expects those things in the first version. They choose frameworks that require them, since a framework that only permits them leaves the choice to the coding agent on every run.</p>
-  </section>
-
-  <section id="8">
-    <h2><span class="n">8.</span> Building should still be fun</h2>
-    <p>Vibe engineering keeps the flow that made vibe coding fun, hours spent deciding what the app should do and watching its scenarios pass. "Vibe" also names the read an experienced engineer gets from looking at a design. Show a senior engineer a domain model and they'll often say within a minute that something feels wrong, a sense that comes from years of watching systems fail in production. A vibe engineer applies that experience to the domain they're designing, so the work asks more of them than vibe coding does.</p>
-  </section>
+  <h2>The Vibe Engineering Manifesto in One Sentence</h2>
+  <ol class="short">
+    <li>Human understanding is the new bottleneck, not writing the code.</li>
+    <li>Code is no longer where the engineer works.</li>
+    <li>But, code is still the source of truth so all decisions must flow from it.</li>
+    <li>A vibe engineer works at the level of a product manager with the rigor of an engineer.</li>
+    <li>Humans own intent and agents own implementation.</li>
+    <li>Make agents do the challenging, correct thing instead of giving them shortcuts that were made to make engineers’ lives easier.</li>
+    <li>Vibe engineering is about getting in the flow and artfully architecting.</li>
+  </ol>
 </main>
 </body>
 </html>
