@@ -198,20 +198,6 @@
   .scenario li b { color: var(--accent); font-weight: 700; }
   .scenario li i { font-style: normal; color: var(--pass); margin-right: 0.6em; }
 
-  /* closing */
-  .challenge {
-    border-top: 1px solid var(--rule);
-    padding: clamp(72px, 12vw, 176px) 0 clamp(56px, 8vw, 120px);
-  }
-  .challenge .kicker { margin-bottom: 28px; }
-  .challenge p:not(.kicker) {
-    font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144;
-    font-size: clamp(1.6rem, 4.2vw, 3.4rem); line-height: 1.14; letter-spacing: -0.02em;
-    max-width: 26ch; margin: 0 0 0.7em; text-wrap: balance;
-  }
-  .challenge p + p:not(.kicker) { max-width: 24ch; }
-  .challenge mark { background: none; color: var(--accent); font-style: italic; }
-
   footer {
     display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
     padding: 28px clamp(16px, 6vw, 96px) 40px; border-top: 1px solid var(--rule);
@@ -354,11 +340,6 @@
     </div>
   </section>
 
-  <section class="challenge reveal" id="try-it">
-    <p>If you build with a coding agent, pick <mark>one rule your business can't break</mark>, such as a room that can't be booked twice for the same night, and find where your app enforces it.</p>
-    <p>If the only way to find it is to read the code the coding agent wrote, the coding agent made that decision for you.</p>
-  </section>
-
 </main>
 
 <footer>
@@ -422,7 +403,7 @@
       for (var k in links) links[k].classList.toggle('on', k === e.target.id);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.belief, .hero, .challenge').forEach(function (el) { current.observe(el); });
+  document.querySelectorAll('.belief, .hero').forEach(function (el) { current.observe(el); });
 })();
 </script>
 </body>
